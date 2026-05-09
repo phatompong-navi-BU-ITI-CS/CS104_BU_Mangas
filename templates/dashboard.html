@@ -1,0 +1,46 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>BU Mangas Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold mb-6">📚 BU Mangas Dashboard</h1>
+
+    <div class="grid grid-cols-3 gap-4 mb-8">
+      <div class="bg-white p-6 rounded-2xl shadow">Total Manga: {{ total_manga }}</div>
+      <div class="bg-white p-6 rounded-2xl shadow">Total Users: {{ total_users }}</div>
+      <div class="bg-white p-6 rounded-2xl shadow">Total Orders: {{ total_orders }}</div>
+    </div>
+
+    <a href="/manga/add" class="bg-blue-600 text-white px-4 py-2 rounded-xl">+ เพิ่มมังงะ</a>
+
+    <table class="w-full bg-white rounded-2xl shadow mt-6 overflow-hidden">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="p-3">Title</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for manga in mangas %}
+        <tr class="border-t text-center">
+          <td class="p-3">{{ manga['title'] }}</td>
+          <td>{{ manga['category_name'] }}</td>
+          <td>{{ manga['price'] }}</td>
+          <td>{{ manga['stock'] }}</td>
+          <td>
+            <a href="/manga/edit/{{ manga['manga_id'] }}" class="text-blue-500">Edit</a> |
+            <a href="/manga/delete/{{ manga['manga_id'] }}" class="text-red-500">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

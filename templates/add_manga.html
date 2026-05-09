@@ -1,0 +1,23 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Manga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+  <div class="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow">
+    <h1 class="text-2xl font-bold mb-6">เพิ่มมังงะ</h1>
+    <form method="POST" class="space-y-4">
+      <input name="title" placeholder="ชื่อมังงะ" class="w-full border p-3 rounded-xl" required>
+      <select name="category_id" class="w-full border p-3 rounded-xl">
+        {% for c in categories %}
+        <option value="{{ c['category_id'] }}">{{ c['name'] }}</option>
+        {% endfor %}
+      </select>
+      <input name="price" type="number" step="0.01" placeholder="ราคา" class="w-full border p-3 rounded-xl" required>
+      <input name="stock" type="number" placeholder="จำนวน" class="w-full border p-3 rounded-xl" required>
+      <button class="w-full bg-green-600 text-white p-3 rounded-xl">บันทึก</button>
+    </form>
+  </div>
+</body>
+</html>
